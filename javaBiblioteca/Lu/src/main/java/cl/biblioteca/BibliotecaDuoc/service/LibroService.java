@@ -22,7 +22,7 @@ public class LibroService {
     }
 
     public Libro getLibroId(int id){
-        return libroRepository.buscarPorId(id);
+        return libroRepository.buscarPorId(id).orElse(null);
     }
 
     public Libro updateLibro(Libro libro){
@@ -32,6 +32,21 @@ public class LibroService {
     public String deleteLibro(int id){
         libroRepository.eliminarLibro(id);
         return "producto eliminado";
+    }
+
+        // LA ACCIÓN LA HACE EL SERVICE
+    public int totalLibros() {
+        // return libroRepository.obtenerLibros().size();
+        return (int) libroRepository.count();
+    }
+
+    // LA ACCIÓN LA HACE EL MODELO
+    public int totalLibrosV2() {
+        return libroRepository.totalLibros();
+    }
+
+    public List<Libro> obtenerPorEditorial(String editorial){
+        return libroRepository.selectPorEditorial(editorial);
     }
 
 

@@ -7,17 +7,26 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Repository
-public class LibroRepository {
+/* public class LibroRepository {
 
     private ArrayList<Libro> lista = new ArrayList<>();
 
     public List<Libro> obtenerLibros() {
         return lista;
+    }/* */
+public interface LibroRepository extends JpaRepository<Libro, Integer> {
+    @Query(value = "SELECT * FROM libros WHERE editorial = :editorial", nativeQuery = true)
+    List<Libro> selectPorEditorial(@Param("editorial") String editorial);
+    default int totalLibros() {
+        return (int) this.count(); // ← "this" se refiere a la instancia del repository
     }
 
+}
 
 
-    public Libro buscarPorId(int id) {
+
+
+    /*public Libro buscarPorId(int id) {
         for (Libro libro : lista) {
             if (libro.getId() == id) {
                 return libro;
@@ -74,3 +83,4 @@ public class LibroRepository {
 
     }//fin
 
+ */
